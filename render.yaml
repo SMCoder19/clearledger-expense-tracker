@@ -1,0 +1,24 @@
+# Render Blueprint: runs the Node server, which also serves the built React app.
+# The SQLite database lives on a persistent disk so data survives redeploys.
+services:
+  - type: web
+    name: clearledger-expense-tracker
+    runtime: node
+    plan: starter # persistent disks require a paid plan
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATABASE_PATH
+        value: /var/data/expense-tracker.db
+    disk:
+      name: clearledger-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -934,8 +934,10 @@ const isDirectRun =
 
 if (isDirectRun) {
   const port = Number(process.env.PORT || 3001);
+  // Bind to localhost by default; hosts like Render set HOST=0.0.0.0.
+  const host = process.env.HOST || '127.0.0.1';
   const { app } = createApp();
-  app.listen(port, '127.0.0.1', () => {
-    console.log(`ClearLedger API server listening on http://127.0.0.1:${port}`);
+  app.listen(port, host, () => {
+    console.log(`ClearLedger API server listening on http://${host}:${port}`);
   });
 }

@@ -64,6 +64,14 @@ When `dist/` exists, the Express server serves both the REST API and the built S
 
 ---
 
+## Deploying to Render
+
+`render.yaml` defines one Node web service that serves both the API and the built app. Its SQLite database sits on a 1 GB persistent disk at `/var/data`, which needs a paid Render plan.
+
+1. In Render, choose **New → Blueprint** and pick this repository.
+2. Apply the blueprint. Render installs, builds (`npm run build`) and starts (`npm start`) the app, and checks `/api/health`.
+3. Every push to `main` redeploys automatically.
+
 ## Switching to Supabase Cloud Mode (Optional)
 
 1. Create a Supabase project at [supabase.com](https://supabase.com).

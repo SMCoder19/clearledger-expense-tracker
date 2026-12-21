@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "description": "ClearLedger — Full-stack dark-themed personal finance and expense tracker with dual-mode Supabase & local SQLite persistence.",
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "dev": "node server/dev.js",
     "dev:client": "vite",
