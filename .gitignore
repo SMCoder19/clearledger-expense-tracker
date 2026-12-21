@@ -10,3 +10,10 @@ data/*.db-wal
 *.log
 .DS_Store
 coverage
+
+# Streamlit / Python
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

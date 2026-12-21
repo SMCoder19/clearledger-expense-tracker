@@ -64,6 +64,31 @@ When `dist/` exists, the Express server serves both the REST API and the built S
 
 ---
 
+## Streamlit Edition (Python + Supabase Postgres)
+
+`streamlit_app.py` and the `clearledger/` package are a Python rewrite of the app for Streamlit Community Cloud. It has the same features: accounts, daily log, transactions with filters and CSV export, monthly and default budgets with alerts, insights, multiple currencies with Frankfurter (ECB) rates, categories and JSON backup. Data is stored in Supabase Postgres, in its own `clearledger` schema, which the app creates on first start.
+
+**Run locally**
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+cp .streamlit/secrets.toml.example .streamlit/secrets.toml   # then paste your DATABASE_URL
+.venv/bin/streamlit run streamlit_app.py
+```
+
+**Deploy to Streamlit Community Cloud**
+
+1. In Supabase, open your project → **Connect** and copy the **Session pooler** connection string. Put your database password into it.
+2. At share.streamlit.io choose **Create app → Deploy a public app from GitHub**. Pick this repo, branch `main` and file `streamlit_app.py`. Under **Advanced settings** choose Python 3.12, and paste the secret:
+   `DATABASE_URL = "postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres"`
+3. Deploy. Each push to `main` redeploys automatically.
+
+Use the session pooler string, not the "direct connection" one. Streamlit Cloud has no IPv6, and Supabase direct connections are IPv6-only.
+
+**Tests:** `pip install pytest pgserver && pytest tests_py`. This starts a temporary local Postgres, or uses `TEST_DATABASE_URL` if you set it.
+
+Signing in lasts for the browser session. Refreshing the page asks you to sign in again.
+
 ## Deploying to Render
 
 `render.yaml` defines one Node web service that serves both the API and the built app. Its SQLite database sits on a 1 GB persistent disk at `/var/data`, which needs a paid Render plan.
